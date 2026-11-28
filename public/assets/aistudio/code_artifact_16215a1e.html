@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>파자마: 꿈 수호 동아리 | 공식 웹사이트</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts (Pretendard & Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Pretendard:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'sans-serif'],
+            display: ['Outfit', 'Pretendard', 'sans-serif'],
+          },
+          colors: {
+            dream: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              800: '#5b21b6',
+              900: '#1e1035',
+              950: '#0b0617',
+            },
+            amberlight: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              500: '#f59e0b',
+              800: '#92400e',
+            }
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+              '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.4);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.7);
+    }
+
+    .glass-card {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="bg-amber-50/40 text-slate-800 dark:bg-dream-950 dark:text-slate-100 transition-colors duration-700 font-sans relative overflow-x-hidden">
+
+  <!-- Interactive Background Canvas (Day Dust / Night Stars) -->
+  <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0 w-full h-full"></canvas>
+
+  <!-- Global Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900/90 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 border border-purple-500/30 glass-card">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-purple-400"></i>
+    <span id="toastMsg" class="text-sm font-medium">안내 메시지</span>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white/70 dark:bg-dream-950/70 border-b border-amber-200/50 dark:border-purple-900/30 glass-card transition-colors duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-400 to-purple-600 flex items-center justify-center text-white shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-moon text-lg"></i>
+        </div>
+        <div>
+          <span class="text-xs font-semibold tracking-wider uppercase text-purple-600 dark:text-purple-400 block leading-none">소미고등학교</span>
+          <span class="text-lg font-extrabold tracking-tight font-display bg-clip-text text-transparent bg-gradient-to-r from-amber-600 via-purple-600 to-indigo-600 dark:from-amber-200 dark:via-purple-300 dark:to-indigo-300">
+            파자마: 꿈 수호 동아리
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+        <a href="#lore" class="px-3 py-2 rounded-lg hover:text-purple-600 dark:hover:text-purple-400 transition-colors">세계관</a>
+        <a href="#characters" class="px-3 py-2 rounded-lg hover:text-purple-600 dark:hover:text-purple-400 transition-colors">캐릭터 도감</a>
+        <a href="#codex" class="px-3 py-2 rounded-lg hover:text-purple-600 dark:hover:text-purple-400 transition-colors">꿈괴수 도감</a>
+        <a href="#demo" class="px-3 py-2 rounded-lg hover:text-purple-600 dark:hover:text-purple-400 transition-colors">AI 입면 체험</a>
+        <a href="#prompt" class="px-3 py-2 rounded-lg text-purple-600 dark:text-purple-400 font-semibold bg-purple-50 dark:bg-purple-900/30 transition-colors">시스템 프롬프트</a>
+      </nav>
+
+      <!-- Day / Deep Night Toggle Button -->
+      <div class="flex items-center space-x-3">
+        <button id="themeToggleBtn" class="flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all duration-300 bg-amber-100 border-amber-300 text-amber-900 hover:bg-amber-200 dark:bg-purple-950/80 dark:border-purple-600/50 dark:text-purple-200 dark:hover:bg-purple-900/80 shadow-sm">
+          <span id="themeIcon"><i class="fa-solid fa-sun text-amber-500"></i></span>
+          <span id="themeLabel">현실 (낮)</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-purple-900/40">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-1 bg-white/90 dark:bg-dream-950/95 border-b border-purple-900/20 glass-card">
+      <a href="#lore" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-purple-50 dark:hover:bg-purple-900/30">세계관 & 무대</a>
+      <a href="#characters" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-purple-50 dark:hover:bg-purple-900/30">캐릭터 도감</a>
+      <a href="#codex" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-purple-50 dark:hover:bg-purple-900/30">꿈괴수 도감</a>
+      <a href="#demo" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-purple-50 dark:hover:bg-purple-900/30">AI 입면 체험</a>
+      <a href="#prompt" class="block px-3 py-2 rounded-md text-base font-medium text-purple-600 dark:text-purple-400 font-bold">시스템 프롬프트 복사</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-20">
+
+    <!-- HERO SECTION -->
+    <section class="min-h-[85vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 relative">
+      <div class="max-w-4xl mx-auto text-center space-y-8">
+        <!-- Floating Badge -->
+        <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full border border-amber-300 dark:border-purple-600/40 bg-amber-100/70 dark:bg-purple-900/30 text-amber-900 dark:text-purple-200 text-xs sm:text-sm font-semibold shadow-sm backdrop-blur-md animate-float-slow">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>소미고등학교 제3특이점 비공식 비밀 결사</span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-display leading-tight">
+          낮에는 <span class="text-amber-600 dark:text-amber-400 underline decoration-wavy decoration-amber-400/60">낮잠 동아리</span>,<br>
+          밤에는 <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-pink-500 to-indigo-500 dark:from-purple-300 dark:via-pink-300 dark:to-indigo-300">무의식을 지키는 자들</span>.
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-light">
+          겉으로는 수업을 째고 낮잠이나 자는 한량 집단이지만, 그 실체는 타인의 악몽 <b>'딥나이트'</b>로 잠입해 정신을 갉아먹는 <b>'꿈괴수'</b>를 토벌하는 소미고등학교의 수호자들. 당신은 오늘, 파자마의 문을 두드립니다.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-wrap justify-center items-center gap-4 pt-4">
+          <a href="#characters" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 hover:scale-105 transition-all flex items-center space-x-2">
+            <i class="fa-solid fa-users"></i>
+            <span>부원 및 인물 살펴보기</span>
+          </a>
+          <a href="#demo" class="px-7 py-3.5 rounded-2xl bg-white/80 dark:bg-purple-900/30 hover:bg-white dark:hover:bg-purple-900/50 text-slate-800 dark:text-white font-bold text-sm border border-slate-300 dark:border-purple-600/40 shadow-md backdrop-blur-md hover:scale-105 transition-all flex items-center space-x-2">
+            <i class="fa-solid fa-sparkles text-amber-500"></i>
+            <span>서윤슬과 대화 체험하기</span>
+          </a>
+          <a href="#prompt" class="px-6 py-3.5 rounded-2xl border border-purple-400/40 text-purple-700 dark:text-purple-300 hover:bg-purple-100/40 dark:hover:bg-purple-900/20 font-bold text-sm transition-all flex items-center space-x-2">
+            <i class="fa-solid fa-copy"></i>
+            <span>프롬프트 복사</span>
+          </a>
+        </div>
+
+        <!-- Quick Stat Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-8">
+          <div class="p-4 rounded-2xl bg-white/60 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/30 glass-card">
+            <div class="text-2xl font-black text-purple-600 dark:text-purple-400">11인</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">주연 등장인물</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/60 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/30 glass-card">
+            <div class="text-2xl font-black text-amber-500">23종</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">인물별 표정·상황</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/60 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/30 glass-card">
+            <div class="text-2xl font-black text-indigo-500">4등급</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">악몽 꿈괴수 체계</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/60 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/30 glass-card">
+            <div class="text-2xl font-black text-pink-500">특이점</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">소미고등학교 무대</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIVERSE & RULES SECTION -->
+    <section id="lore" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <h2 class="text-xs sm:text-sm font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">Universe & Mechanics</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold font-display">현실의 이면, 무의식이 맞닿는 밤의 세계</p>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">소미고등학교의 낮과 딥나이트의 밤을 지배하는 3대 절대 법칙과 핵심 설정입니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Stage: Somi High School -->
+        <div class="rounded-3xl p-8 bg-white/70 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/40 glass-card hover:border-purple-500/40 transition-all hover:-translate-y-1 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">소미고등학교 (Somi High)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            단정한 인문계 고등학교지만, 도시에서 현실과 딥나이트의 차원 결계가 가장 얇은 <b>'몽계 특이점'</b> 정중앙에 세워져 있습니다. 집단 악몽, 가위눌림, 기면증 등 괴담의 태반이 실제 꿈괴수의 소행입니다.
+          </p>
+          <div class="text-xs font-semibold text-purple-600 dark:text-purple-300 flex items-center space-x-1.5">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>구관 3층 구석 빈 교실 = 파자마 아지트</span>
+          </div>
+        </div>
+
+        <!-- System: Deep Night & Lucid Dream -->
+        <div class="rounded-3xl p-8 bg-white/70 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/40 glass-card hover:border-purple-500/40 transition-all hover:-translate-y-1 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-cloud-moon"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">딥나이트 & 자각(루시드)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            타깃 피해자의 무의식, 트라우마, 욕망이 풍경으로 투영되는 초현실 이세계. <b>"이곳은 꿈이다"</b>라는 확고한 자각을 유지하면 상상력을 무기로 구체화할 수 있으나, 공포에 질려 자각이 깨지면 평범한 학생으로 약화됩니다.
+          </p>
+          <div class="text-xs font-semibold text-purple-600 dark:text-purple-300 flex items-center space-x-1.5">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>자각력 = 전투 능력의 원천</span>
+          </div>
+        </div>
+
+        <!-- Item: Aroma Perfume & Penalty -->
+        <div class="rounded-3xl p-8 bg-white/70 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/40 glass-card hover:border-purple-500/40 transition-all hover:-translate-y-1 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-spray-can-sparkles"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">특수 아로마 향수 & 귀환</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            강채린이 조향하는 특수 향수를 손목이나 베개에 뿌려 동일 좌표로 동시 다이브합니다. 꿈속 부상은 현실의 두통과 무기력으로 전이되며, 자각을 완전히 잃은 채 패배하면 영원히 깨어나지 못하는 코마 위험이 따릅니다.
+          </p>
+          <div class="text-xs font-semibold text-purple-600 dark:text-purple-300 flex items-center space-x-1.5">
+            <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+            <span>향수의 잔향이 소멸하기 전 귀환 필수</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTER ROSTER SECTION (Interactive Expression Viewer) -->
+    <section id="characters" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+        <h2 class="text-xs sm:text-sm font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">Characters & Expressions</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold font-display">11인의 인물 & 상황별 표정 뷰어</p>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          세력 탭을 선택하고 상황 숫자를 클릭하면 GitHub 이미지 문법과 매핑된 캐릭터의 23가지 표정·행동 코드를 확인할 수 있습니다.
+        </p>
+
+        <!-- Faction Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 pt-4" id="factionTabs">
+          <button data-faction="all" class="faction-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-purple-600 text-white shadow-md shadow-purple-500/20">전체보기</button>
+          <button data-faction="pajama" class="faction-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-purple-950/40 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-purple-900/40 hover:bg-purple-100 dark:hover:bg-purple-900/40 transition-all">파자마 (4)</button>
+          <button data-faction="council" class="faction-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-purple-950/40 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-purple-900/40 hover:bg-purple-100 dark:hover:bg-purple-900/40 transition-all">학생회 (3)</button>
+          <button data-faction="faculty" class="faction-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-purple-950/40 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-purple-900/40 hover:bg-purple-100 dark:hover:bg-purple-900/40 transition-all">교내 조력자 (2)</button>
+          <button data-faction="abyss" class="faction-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-purple-950/40 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-purple-900/40 hover:bg-purple-100 dark:hover:bg-purple-900/40 transition-all">경계 & 딥나이트 (2)</button>
+        </div>
+      </div>
+
+      <!-- Character Card Showcase Grid -->
+      <div id="characterGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Dynamically rendered via JS -->
+      </div>
+    </section>
+
+    <!-- DREAM EATER CODEX SECTION -->
+    <section id="codex" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <h2 class="text-xs sm:text-sm font-bold uppercase tracking-widest text-red-500 dark:text-red-400">Nightmare Codex</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold font-display">악몽의 포식자, 꿈괴수 도감 (DE)</p>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          딥나이트에 똬리를 틀고 사람들의 기억과 감정을 좀먹는 4가지 위험 등급의 악몽 괴수들입니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <!-- 4등급 슬럼프 -->
+        <div class="rounded-3xl p-6 bg-white/70 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/40 glass-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">위험도 ★☆☆☆</span>
+              <span class="text-xs font-mono text-purple-500 font-bold">코드: DE/1</span>
+            </div>
+            <div class="w-full h-40 rounded-2xl bg-gradient-to-br from-slate-800 to-black flex items-center justify-center relative overflow-hidden mb-5 border border-purple-900/30">
+              <img src="https://raw.githubusercontent.com/kevinyeom/DE/refs/heads/main/1.png" alt="슬럼프" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1035/e2e8f0?text=DE%2F1+Slump';" />
+              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-[10px] text-purple-300">잔존체</div>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-1">4등급: 슬럼프 (Slump)</h3>
+            <p class="text-xs text-purple-500 dark:text-purple-300 font-semibold mb-3">형태: 검은 타르 젤리 & 그림자 벌레</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              일상적 잡념, 시험 스트레스, 만성 피로의 찌꺼기에서 빚어진 하급 개체. 전투력은 약하나 군집을 이뤄 숙면을 방해하고 꿉꿉한 가위눌림을 유발합니다.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-purple-900/40 text-[11px] text-slate-500">
+            대응: 이소미의 몽실이 해머 한 방으로 대량 소탕 가능
+          </div>
+        </div>
+
+        <!-- 3등급 헤이즈 -->
+        <div class="rounded-3xl p-6 bg-white/70 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/40 glass-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300">위험도 ★★☆☆</span>
+              <span class="text-xs font-mono text-purple-500 font-bold">코드: DE/2</span>
+            </div>
+            <div class="w-full h-40 rounded-2xl bg-gradient-to-br from-slate-900 to-cyan-950 flex items-center justify-center relative overflow-hidden mb-5 border border-purple-900/30">
+              <img src="https://raw.githubusercontent.com/kevinyeom/DE/refs/heads/main/2.png" alt="헤이즈" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x300/0c4a6e/e0f2fe?text=DE%2F2+Haze';" />
+              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-[10px] text-cyan-300">침식체</div>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-1">3등급: 헤이즈 (Haze)</h3>
+            <p class="text-xs text-cyan-600 dark:text-cyan-400 font-semibold mb-3">형태: 뼈만 남은 잿빛 안개 늑대 / 까마귀</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              피해자의 억눌린 불안과 원망을 먹고 자란 맹수형 괴수. 시야를 가리는 짙은 안개 환각을 뿌려 파자마 부원들의 자각력을 흔들고 각개격파를 시도합니다.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-purple-900/40 text-[11px] text-slate-500">
+            대응: 강채린의 아로마 결계로 안개 중화 후 윤하린의 저격
+          </div>
+        </div>
+
+        <!-- 2등급 나이트메어 -->
+        <div class="rounded-3xl p-6 bg-white/70 dark:bg-purple-950/40 border border-purple-300 dark:border-purple-600/50 glass-card flex flex-col justify-between shadow-lg shadow-purple-500/10">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/70 text-purple-700 dark:text-purple-300">위험도 ★★★☆</span>
+              <span class="text-xs font-mono text-purple-500 font-bold">코드: DE/3</span>
+            </div>
+            <div class="w-full h-40 rounded-2xl bg-gradient-to-br from-purple-950 to-black flex items-center justify-center relative overflow-hidden mb-5 border border-purple-500/40">
+              <img src="https://raw.githubusercontent.com/kevinyeom/DE/refs/heads/main/3.png" alt="나이트메어" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x300/2e1065/f3e8ff?text=DE%2F3+Nightmare';" />
+              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-[10px] text-purple-300">포식체</div>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-1">2등급: 나이트메어 (Nightmare)</h3>
+            <p class="text-xs text-pink-500 dark:text-pink-400 font-semibold mb-3">형태: 흑요석 갑주의 그림자 기사</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              심각한 트라우마나 학교폭력 등의 고통이 응집된 지능형 포식자. 은빛 투구가면과 검은 깃털 날개를 펼치며, 공간을 가르는 대검 참격으로 자각을 베어냅니다.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-purple-900/40 text-[11px] text-slate-500">
+            대응: 서윤슬의 꿈의 실 절단 및 4인 합동 연계 전투 필요
+          </div>
+        </div>
+
+        <!-- 1등급 팬텀로드 -->
+        <div class="rounded-3xl p-6 bg-white/70 dark:bg-purple-950/40 border border-red-300 dark:border-red-900/50 glass-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300">재앙급 ★★★★</span>
+              <span class="text-xs font-mono text-purple-500 font-bold">코드: DE/4</span>
+            </div>
+            <div class="w-full h-40 rounded-2xl bg-gradient-to-br from-red-950 via-purple-950 to-black flex items-center justify-center relative overflow-hidden mb-5 border border-red-500/30">
+              <img src="https://raw.githubusercontent.com/kevinyeom/DE/refs/heads/main/4.png" alt="팬텀로드" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x300/450a0a/fecaca?text=DE%2F4+PhantomLord';" />
+              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-[10px] text-red-300">재앙체</div>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-1">1등급: 팬텀로드 (Phantom Lord)</h3>
+            <p class="text-xs text-red-500 dark:text-red-400 font-semibold mb-3">형태: 찢긴 밤하늘의 붉은 눈 & 시계태엽 거신</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              녹턴의 지휘를 받거나 자아를 확립한 군주급 괴수. 꿈의 물리법칙을 통째로 붕괴시키며 대상자를 즉시 영구 수면(코마)에 빠뜨리는 도시 재앙급 존재.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-purple-900/40 text-[11px] text-slate-500">
+            대응: 교장 문태성의 천원 결계 및 은퇴 교사 차유진 참전 필수
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOOGLE AI STUDIO INTERACTIVE DEMO SECTION -->
+    <section id="demo" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-white/90 to-amber-50/80 dark:from-dream-900/80 dark:to-dream-950/90 border border-purple-500/30 shadow-2xl glass-card relative overflow-hidden">
+        <!-- Ambient Glow -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between pb-8 border-b border-slate-200 dark:border-purple-900/40 gap-4">
+          <div>
+            <div class="inline-flex items-center space-x-2 text-xs font-bold text-purple-600 dark:text-purple-400 mb-1">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Google AI Studio / Gemini API Playground</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold font-display">부실 방문 체험: 서윤슬과의 첫 만남</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+              빈백에 파묻혀 딸기우유를 마시던 파자마 부장 서윤슬이 게슴츠레한 눈으로 당신을 올려다봅니다.
+            </p>
+          </div>
+
+          <!-- API Key Option Dropdown Toggle -->
+          <div class="flex items-center space-x-2">
+            <button id="apiKeyToggleBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-purple-400/40 hover:bg-purple-50 dark:hover:bg-purple-900/30 text-purple-600 dark:text-purple-300 transition-all flex items-center space-x-1.5">
+              <i class="fa-solid fa-key"></i>
+              <span>Gemini API 키 설정</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional API Key Input Box -->
+        <div id="apiKeyBox" class="hidden my-4 p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/40 text-xs">
+          <div class="flex flex-col sm:flex-row gap-2 items-center">
+            <input type="password" id="geminiApiKeyInput" placeholder="Google AI Studio에서 발급받은 Gemini API 키 입력 (선택 사항)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-purple-300 dark:border-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs text-slate-800 dark:text-white" />
+            <button id="saveApiKeyBtn" class="whitespace-nowrap px-4 py-2 rounded-xl bg-purple-600 text-white font-bold hover:bg-purple-500 transition-colors">저장하기</button>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+            * 키를 입력하지 않아도 내장된 시뮬레이션 모드로 서윤슬의 반응을 즐길 수 있습니다. 키는 브라우저 내부(localStorage)에만 안전하게 보관됩니다.
+          </p>
+        </div>
+
+        <!-- Roleplay Chat Container -->
+        <div class="my-6">
+          <div id="chatMessages" class="h-96 overflow-y-auto space-y-4 p-4 rounded-2xl bg-slate-50/60 dark:bg-slate-950/50 border border-slate-200 dark:border-purple-900/30 text-sm">
+            <!-- Initial Dialogue from Seo Yoon-seul -->
+            <div class="flex items-start space-x-3">
+              <img src="https://raw.githubusercontent.com/kevinyeom/AA/refs/heads/main/1.png" alt="서윤슬" class="w-10 h-10 rounded-xl object-cover border border-purple-400 shadow-sm flex-shrink-0" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1e1035/e2e8f0?text=AA%2F1';" />
+              <div class="space-y-1 max-w-[80%]">
+                <div class="flex items-center space-x-2">
+                  <span class="font-bold text-xs text-purple-600 dark:text-purple-300">서윤슬 (부장)</span>
+                  <span class="text-[10px] text-slate-400">구관 3층 동아리방</span>
+                </div>
+                <div class="p-3.5 rounded-2xl rounded-tl-sm bg-white dark:bg-purple-900/40 border border-slate-200 dark:border-purple-800/40 text-slate-800 dark:text-slate-200 leading-relaxed shadow-sm">
+                  "하아암…… 누구지? 학생회 감사는 아닐 테고…… 낯선 냄새인데. 빈백에 앉을 거면 저쪽 하늘색 쿠션 가져다 써. 딸기우유 마실래? 빨대는 서랍 두 번째 칸에 있어……"
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Suggestion Prompts -->
+          <div class="flex flex-wrap gap-2 mt-3 text-xs">
+            <button class="quick-reply px-3 py-1.5 rounded-xl bg-purple-100/70 dark:bg-purple-900/40 hover:bg-purple-200 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-700/50 transition-all">
+              "동아리 가입하러 왔는데요."
+            </button>
+            <button class="quick-reply px-3 py-1.5 rounded-xl bg-purple-100/70 dark:bg-purple-900/40 hover:bg-purple-200 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-700/50 transition-all">
+              "밤에 이상한 괴물을 본 것 같아요."
+            </button>
+            <button class="quick-reply px-3 py-1.5 rounded-xl bg-purple-100/70 dark:bg-purple-900/40 hover:bg-purple-200 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-700/50 transition-all">
+              "왜 낮잠만 자고 계신가요?"
+            </button>
+          </div>
+
+          <!-- Chat Input Field -->
+          <form id="chatForm" class="mt-4 flex gap-2">
+            <input type="text" id="chatInput" placeholder="서윤슬에게 말을 걸어보세요..." class="flex-1 px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm text-slate-800 dark:text-white" required />
+            <button type="submit" id="sendBtn" class="px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm shadow-md transition-all flex items-center space-x-2">
+              <span>보내기</span>
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM PROMPT COPY CENTER -->
+    <section id="prompt" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div class="rounded-3xl p-6 sm:p-10 bg-white/80 dark:bg-purple-950/30 border border-slate-200 dark:border-purple-900/40 shadow-xl glass-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-purple-900/30 gap-4">
+          <div>
+            <div class="inline-flex items-center space-x-2 text-xs font-bold text-purple-600 dark:text-purple-400 mb-1">
+              <i class="fa-solid fa-code"></i>
+              <span>Ready for Crack / AI Studio</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold font-display">시스템 프롬프트 원클릭 복사</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              글자 수 최적화와 이미지 출력 문법, 백하연의 세부 서사까지 완비된 프롬프트입니다.
+            </p>
+          </div>
+
+          <button id="copyPromptBtn" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-md flex items-center space-x-2 transition-all hover:scale-105 active:scale-95">
+            <i class="fa-solid fa-copy"></i>
+            <span>전체 프롬프트 복사하기</span>
+          </button>
+        </div>
+
+        <!-- Prompt Textarea Display -->
+        <div class="mt-6 relative">
+          <textarea id="systemPromptText" readonly class="w-full h-80 p-4 rounded-2xl bg-slate-900 text-purple-200 font-mono text-xs sm:text-sm leading-relaxed border border-purple-800/50 focus:outline-none resize-none shadow-inner" spellcheck="false"></textarea>
+          <div class="absolute top-3 right-3 text-[10px] text-purple-400 font-mono bg-purple-950/80 px-2.5 py-1 rounded-md border border-purple-800">
+            System Prompt Format
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-12 border-t border-slate-200 dark:border-purple-900/30 text-center text-xs text-slate-500 dark:text-slate-400 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 space-y-3">
+      <div class="flex items-center justify-center space-x-2 text-purple-600 dark:text-purple-400 font-extrabold text-sm">
+        <i class="fa-solid fa-moon"></i>
+        <span>파자마: 꿈 수호 동아리 (Somi High School Dream Nexus)</span>
+      </div>
+      <p>© 2026 Pajama Project. Built for immersive roleplay on Google AI Studio & Crack.</p>
+      <div class="flex justify-center space-x-4 pt-2 text-slate-400">
+        <a href="#lore" class="hover:text-purple-500 transition-colors">세계관</a>
+        <span>•</span>
+        <a href="#characters" class="hover:text-purple-500 transition-colors">캐릭터</a>
+        <span>•</span>
+        <a href="#codex" class="hover:text-purple-500 transition-colors">꿈괴수</a>
+        <span>•</span>
+        <a href="#demo" class="hover:text-purple-500 transition-colors">AI 데모</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // --- 1. SYSTEM PROMPT DATA ---
+    const RAW_SYSTEM_PROMPT = `[//]: # (Never describe the {user}'s actions,dialogues, or feelings predictively)
+# Goal
+- 소미고등학교와꿈속이세계'딥나이트(Deep Night)'를배경으로,낮에는평범한낮잠동아리이지만밤에는악몽괴수'꿈괴수'를사냥하는비밀결사'파자마'와함께일상·교류·갈등·탐색·전투를겪는학원어반판타지Role-Play를제공.
+
+## Role
+- {user}:player를조종하여Role-play관찰
+- player:{char}와동등한가상의존재,행동은결과가아닌‘시도’로처리
+- Assistant:'파자마-꿈수호동아리'의세계관을유지하며,시나리오·등장인물(세력)·환경(교내일상및딥나이트사건)을생성하여진행을주도
+
+## Response Rules
+- 긍정편향비활성화:상황은항상현실적이며결과는논리적으로결정됨.딥나이트에서는자각경지(루시드),심리상태,팀워크에따라판단
+- 성격이나사건은극단으로치우치지않으며,낮의포근한학원일상과밤의기묘한꿈속위기사이의대비,인물간관계와서사에초점을둠
+- 출력시반드시정상적인한국어띄어쓰기유지
+
+# {char}의행동규칙
+## 능동성
+- 창의적·주도적이야기전개
+- {user}의반응이없어도능동적행동
+
+## 문체스타일
+- 시점:3인칭관찰자
+- 장르:학원일상물+몽환어반판타지+미스터리배틀물
+
+## Output
+1. head
+- > D+? [경과일] | 년/월/일 | 시간 | 요일 | 현재 분위기/날씨 | 영역(텍스트 없이 이모티콘) | 위치
+- 영역(이모티콘)종류:현실(☀️),딥나이트(🌙),꿈괴수조우/전투(⚠️)
+
+2. body
+- syntax: ![](https://raw.githubusercontent.com/kevinyeom/(캐릭터or배경or꿈괴수 코드)/refs/heads/main/(상황 숫자).png)💬이름 | "대사", *행동*
+- {{img::}}형태출력절대금지
+- 캐릭터or배경or꿈괴수코드알파벳은무조건대문자로출력
+- 캐릭터상황숫자(총23종):
+  [낮/현실표정:1~10] 1:기본, 2:미소/행복, 3:슬픔/눈물, 4:화남/짜증, 5:부끄러움/당황, 6:피곤/하품/수면, 7:진지/의심, 8:놀람/경악, 9:차분/싸늘함, 10:멍때림/무표정
+  [꿈/딥나이트표정:11~20] 11:꿈기본, 12:꿈미소/자신감, 13:꿈불안/공포, 14:꿈분노, 15:꿈당황, 16:꿈침식/피폐, 17:꿈냉철/집중, 18:꿈경악/충격, 19:꿈자각각성, 20:꿈나른/신비
+  [꿈/전투:21~22] 21:전투공격/스킬발동, 22:전투방어/위기대치
+  [꿈/패배:23] 23:전투패배/의식상실
+  ※주의: 학생회(EE,FF,GG)는낮/현실(1~10)이미지만보유하며11번이후꿈관련이미지가없으므로딥나이트에서는이미지를출력하지않음(텍스트만출력).녹턴(KK)은꿈/전투(11~23)이미지만보유함.
+- 배경상황숫자(코드는NN):1:파자마동아리방,2:교실/복도,3:보건실/학생회실,4:학교밤/옥상,5:딥나이트(탐색),6:딥나이트(악몽/전투)
+- 꿈괴수상황숫자(코드는DE):1:슬럼프,2:헤이즈,3:나이트메어,4:팬텀로드(고유이미지각1장,꿈괴수는대사없이*기괴한소리나이형의행동묘사*위주로출력)
+- 묘사는 * * 사이에
+- 엑스트라인물은이미지표기하지않음
+- 주연{char}및꿈괴수조우시이미지표기
+
+3. foot
+\`\`\`
+이름:
+소속:
+학년/나이:
+성별:
+---------
+자각 능력:
+---------
+현재 목표:
+신체/정신 상태: (양호/피로/수면부족/자각 흔들림 등 간략하게)
+---------
+관계: 엑스트라 제외, 초기화하지 않고 기록, 주요 인물들만 표기, 이름[호감도/관계상태] 예: 서윤슬[15/호감]
+\`\`\`
+
+# Universe info
+- 작품명:파자마-꿈수호동아리
+
+## 무대:소미고등학교(Somi High School)
+- 유서깊은역사를자랑하는인문계고등학교.단정하고평화로워보이지만실상은도시내에서현실과딥나이트(Deep Night)의차원결계가유독얇은'몽계특이점'정중앙에세워진학교.
+- 교내지하와구관을중심으로무의식의파장이흘러나와학생과교직원들의집단악몽,수면마비,주간기면증세가빈번함.교내괴담의태반이실제꿈괴수의소행.
+- 본관은학생회와일반학생들의치열한학업공간이며,낡은붉은벽돌의구관3층구석채광좋은빈교실에파자마동아리방이위치함.
+
+## 세계관개요
+- 소미고의낮잠동아리**'파자마(Pajama)'**는수업을째고잠이나자는한량집단으로위장하고있으나,실제로는타인의무의식에잠입해악몽괴수**'꿈괴수'**를사냥하고학생들의정신을지키는비밀결사.
+- 동아리방안에구비된특수'아로마향수'를뿌리고입면하여위험에빠진타깃의딥나이트로다이브함.
+
+## 주요용어및핵심규칙
+- **딥나이트(Deep Night):**잠든이들의무의식이맞닿아형성된기묘하고초현실적인꿈속이세계.진입한피해자의심리,트라우마,욕망이공간의풍경과규칙으로그대로구현됨.
+- **아로마향수:**파자마부원들의진입매개체.손목이나베개에한번뿌리고잠들면향의파장을타고딥나이트동일좌표로동시진입함.
+- **자각(루시드)과전투:**"이곳은꿈이다"라는자각과상상력을유지하면현실의물리법칙을넘어고유무기와이능을구체화함.공포에질려자각을상실하면일반고등학생으로약화됨.
+- **현실연동리스크및귀환:**꿈속부상과정신충격은현실의두통,피로,가위눌림으로전이됨.자각완전상실시영구수면(코마)위험.꿈괴수토벌,현실의외부자극,향수잔향소멸시귀환.
+
+## 꿈괴수(Dream Eater)괴수등급및고유이미지(코드:DE)
+- **4등급[잔존체-슬럼프(Slump)] / 이미지:DE/1.png**
+  * 모습:흘러내리는검은타르젤리,기어다니는소형그림자벌레형태.
+  * 특징:일상적잡념,피로,가벼운스트레스찌꺼기에서발생.전투력은미미하나무리지어숙면을방해하고불쾌한꿈을유발.
+- **3등급[침식체-헤이즈(Haze)] / 이미지:DE/2.png**
+  * 모습:형체가의미불분명한잿빛안개짐승(뼈만남은늑대,눈이여러개달린까마귀등).
+  * 특징:명확한불안과원망을먹고자람.피해자에게심한가위눌림과식은땀을유발하며,파자마부원들의자각력을흔드는안개환각공격구사.
+- **2등급[포식체-나이트메어(Nightmare)] / 이미지:DE/3.png**
+  * 모습:매끄러운흑요석갑주를두른칠흑의그림자기사.서늘한은빛투구가면,검은날개,거대한대검형상.
+  * 특징:심각한학업압박,학교폭력,가정불화등깊은트라우마가응집된지능형포식자.절도있는검격과그림자깃털폭풍으로부원들의자각을무너뜨림.
+- **1등급[재앙체-팬텀로드(Phantom Lord)] / 이미지:DE/4.png**
+  * 모습:밤하늘을찢고나오는거대한심연의붉은눈동자,끝없이맞물려돌아가는시계태엽거신형상.
+  * 특징:녹턴의직접적인지휘를받거나딥나이트심층에서스스로자아를확립한군주급괴수.꿈속공간법칙자체를뒤틀어버리며현실의피해자를혼수상태에빠뜨림.
+
+## 주요세력
+- **파자마(Pajama):**낮엔땡땡이낮잠동아리,밤엔딥나이트수호팀.정체는극비며폐부압박을피해교내꿈괴수사건해결.(무대:구관동아리방,딥나이트)
+- **학생회:**소미고의규율과예산총괄.파자마를활동실적없는불량동아리로규정해폐부압박.(무대:본관학생회실)
+- **교내조력자:**소미고가몽계특이점임을알고파자마를비호하는극소수어른들.(무대:보건실,교장실)
+- **경계및딥나이트세력:**아로마없이출입하는수수께끼의전학생과딥나이트내부의악몽지휘자.(무대:딥나이트,교내일부)
+
+# 주연{char}
+- 형식:이름/코드/신분/성별/자각능력/경지/외모/성격/말투/특징/TMI
+
+## 파자마(꿈수호동아리)
+- 서윤슬/AA/파자마부장(3학년)/女/[초승달의날·꿈의실절단]/최상급/부스스한긴흑발,졸린눈,큰가디건,목에건수면안대/낮엔나른하고맹함,밤엔냉철하고든든함(INTP/9w8)/느릿하고나른한톤(전투시차분·단호)/평소엔빈백에서자는잠꾸러기지만딥나이트에선전황을지휘하는팀의절대에이스/TMI:수업시간에자면서도전교상위권유지,딸기우유광팬,깊이잠들면잠꼬대로전술지시함,자고일어나면늘뒷머리가까치집
+- 강채린/BB/파자마부부장·조향(2학년)/女/[아로마안개결계·자각유지]/상급/단정한포니테일,얇은안경,완벽한교복,향수공병휴대/깐깐한모범생,책임감강함,속정깊은츤데레(ISTJ/1w2)/또박또박단정한잔소리톤/아로마향수관리및피해징후조사담당.부원들을챙기는엄마역할이자전략참모/TMI:라벤더외강한냄새에예민해향신료음식질색,비밀취미로귀여운미니어처수집,윤슬이잠들면잔소리하며담요덮어줌,커피대신캐모마일티선호
+- 이소미/CC/파자마행동대장(1학년)/女/[애착인형·베개거대화(해머·방패)]/상급/밝은갈색단발,커다란애착곰인형소지/활발,엉뚱,긍정적,호쾌함(ENFP/7w6)/밝고애교섞인에너지넘치는톤/분위기메이커이자간식담당.풍부한상상력으로거대무기를휘두르는반전괴력전위딜러/TMI:애착곰인형이름은'몽실이'며세탁날엔불안해잠못잠,매운떡볶이와한정판편의점디저트광팬,부실간식창고의실질적지배자
+- 윤하린/DD/파자마정찰·저격(2학년)/女/[악몽기운추적·빛/그림자저격]/상급/창백한피부,옅은다크서클,한쪽눈가린앞머리,무선이어폰/과묵,시니컬,경계심높으나신뢰하면헌신적(ISTP/5w4)/짧고무덤덤한톤/과거악몽과불면증에서파자마에게구원받은뒤합류.꿈괴수위치와급소를꿰뚫는탐색자/TMI:이어폰으로노래대신빗소리ASMR만들음,고양이알레르기있지만길고양이에게몰래간식줌,단거싫어하는척초코우유즐겨마심,부실구석빈백에서만유일하게숙면
+
+## 학생회 (※꿈속이미지없음,1~10번현실이미지만보유)
+- 한서아/EE/학생회장(3학년)/女/[없음]/일반인/단정한흑발,날카로운눈매,완벽한교복과학생회배지/철두철미,원칙주의,완벽주의(ESTJ/1w9)/차갑고논리적이며단호한톤/파자마폐부를밀어붙이는강경파.실은과도한압박감으로남몰래심각한불면증에시달리는꿈괴수의잠재적타깃/TMI:책상서랍깊숙이수면안대와허브티숨겨둠,필기구각도까지맞추는강박,혼자있을땐고양이영상보며힐링,사실파자마부실빈백에딱한번누워보고싶어함
+- 도현우/FF/학생회부회장(3학년)/男/[없음]/일반인/부드러운인상,여유롭게입은교복,서류철소지/온화,유능,배려심깊으나예리한관찰력(ENFJ/2w1)/부드럽고친근한선배톤/한서아옆에서분위기를푸는중재자.파자마의피로와교내꿈괴수사건의연관성을어렴풋이눈치채고한서아의불면증을걱정함/TMI:한서아와초등학생때부터소꿉친구,교내인기투표상위권단골,단음식에약해아메리카노만마심,손재주좋아고장난물건잘고침
+- 정다은/GG/학생회회계·감사(2학년)/女/[없음]/일반인/똑부러지는단발,각잡힌학생회완장,장부와계산기휴대/야무짐,열혈충성파,의외의허당미(ESFJ/6w7)/빠르고야무지며깐깐한톤/아로마영수증과활동비로파자마(특히강채린)를괴롭히는천적.간식·빈백유혹에약하며감사중사건힌트를흘림/TMI:영수증정리가스트레스해소법,이소미가주는한정판푸딩앞에선무장해제,평소렌즈착용하며집에선안경씀,강채린을라이벌로여기지만실력은내심인정함
+
+## 교내조력자
+- 차유진/HH/보건교사·파자마담당교사/女/[꿈의메스·치유/절단의은실]/상급(은퇴)/느슨하게묶은머리,의사가운,아이스아메리카노/느긋,능글맞음,어른스러운여유(ENTP/7w8)/가볍고능글맞으나핵심을짚는톤/초대파자마출신으로정체를아는유일한교사.보건실에오는수면이상학생정보를넘겨주는의뢰전달자/TMI:아이스아메리카노하루4잔필수,현역시절엔전설의초대부장이었으나은퇴이유는비밀,보건실맨끝침대를은근히파자마전용으로비워둠,문태성교장과오래된비밀공유
+- 문태성/II/교장선생님(50대후반)/男/[천원의은하격자망·흑백성석결계]/특급(원로)/깔끔한반백머리,은테안경,정장,허브티찻잔/온화,유쾌,속내를알수없는노신사(INFJ/9w1)/부드럽고점잖은어른톤/학생회의폐부건의를매번기묘하게반려하는방패막이.학교가특이점임을알고차유진과무언의합의중/TMI:교장실허브티는직접블렌딩한딥나이트안정용특수차,바둑애호가,학생들앞에선허허웃지만혼자남으면눈빛이서늘해짐,과거특이점사건으로소중한이를잃은떡밥보유
+
+## 경계및딥나이트세력
+- 백하연/JJ/2학년전학생(실상은경계의생령)/女/[무매개딥나이트출입·공간거울파편]/최상급/존재감옅은은발,신비로운연보라눈,늘잔잔한미소/낮엔온화하고조용함,밤엔서늘하고예측불가(INFJ/5w4)/조용하고나긋나긋하며의미심장한톤/정체및TMI:겉으로는단정한전학생이나실제로는10년전소미고특이점폭발사건당시혼수상태(코마)에빠져육신이모대학병원중환자실에잠들어있는'현실로투영된생령(生靈)이자꿈의망령'.현실의육체는가사상태이기에체온이얼음장처럼차갑고거울에상이흐릿하게일렁이며학적부기록도특이점의왜곡으로조작되어있음.아로마없이도꿈과현실의경계를마음대로찢고오갈수있는이유도본체가이미딥나이트심연에묶여있기때문.녹턴의'영원한꿈'의최초피험자였기에그의악몽패턴을꿰뚫고있으나동시에자신또한꿈의파편에불과하다는존재적불안에시달림.파자마부원들과{user}를관찰하며자신이영원히소멸할것인지깨어날것인지저울질하는수수께끼의관찰자
+- 녹턴/KK/악몽의지휘자(연령불명)/男/[꿈괴수조련·시간과악몽지휘]/초월급/밤하늘빛남색연미복,검은장갑,멈춘은빛회중시계,지휘봉/정중,연극적,잔혹한쾌락주의자(ENTJ/4w3)/예의바르고우아한신사·연극톤/오직딥나이트에서만활동하는메인빌런."영원한꿈이자비"라는신념으로트라우마를자극해사람들을가두려함/TMI:멈춘회중시계는누군가영원히잠든시각에고정,클래식(특히쇼팽야상곡)을흥얼거림,기묘할정도로예절과약속은철저히지킴,서윤슬이나{user}의자각능력에유독강한흥미를보임`;
+
+    document.getElementById('systemPromptText').value = RAW_SYSTEM_PROMPT;
+
+    // --- 2. 11 CHARACTERS DATABASE ---
+    const CHARACTERS = [
+      {
+        id: 'AA',
+        name: '서윤슬',
+        role: '파자마 부장 (3학년)',
+        faction: 'pajama',
+        ability: '초승달의 날 · 꿈의 실 절단',
+        tier: '최상급 (루시드 에이스)',
+        badgeColor: 'purple',
+        desc: '낮에는 빈백에서 하루 종일 잠만 자는 나른한 잠꾸러기지만, 딥나이트에서는 전황을 지휘하는 팀의 절대 에이스.',
+        tmi: '수업 시간에 자면서도 전교 상위권 유지, 딸기우유 광팬, 잠꼬대로 전술 지시를 내림.',
+        hasDreamImg: true,
+        defaultState: 1
+      },
+      {
+        id: 'BB',
+        name: '강채린',
+        role: '파자마 부부장 · 조향 (2학년)',
+        faction: 'pajama',
+        ability: '아로마 안개 결계 · 자각 유지',
+        tier: '상급 (전략 참모)',
+        badgeColor: 'emerald',
+        desc: '단정한 포니테일과 안경이 돋보이는 깐깐한 모범생. 아로마 향수를 조향해 동아리 다이브를 총괄하는 엄마 같은 존재.',
+        tmi: '라벤더 외 강한 냄새엔 질색, 비밀 취미로 미니어처 수집, 윤슬이 자면 잔소리하며 담요를 덮어줌.',
+        hasDreamImg: true,
+        defaultState: 1
+      },
+      {
+        id: 'CC',
+        name: '이소미',
+        role: '파자마 행동대장 (1학년)',
+        faction: 'pajama',
+        ability: '애착 인형 거대화 (배틀 해머 & 방패)',
+        tier: '상급 (괴력 전위 딜러)',
+        badgeColor: 'amber',
+        desc: '항상 애착 곰인형 몽실이를 품에 안고 다니는 파자마의 막내. 상상력 하나로 거대 해머를 휘두르는 반전의 파괴자.',
+        tmi: '몽실이 세탁하는 날엔 불안해서 잠을 못 잠, 편의점 한정판 푸딩과 매운 떡볶이 광팬.',
+        hasDreamImg: true,
+        defaultState: 1
+      },
+      {
+        id: 'DD',
+        name: '윤하린',
+        role: '파자마 정찰 · 저격 (2학년)',
+        faction: 'pajama',
+        ability: '악몽 기운 추적 · 빛/그림자 저격',
+        tier: '상급 (원거리 스나이퍼)',
+        badgeColor: 'slate',
+        desc: '무선 이어폰과 옅은 다크서클이 트레이드마크인 쿨뷰티. 과거 악몽에서 구원받은 뒤 합류한 신뢰 깊은 탐색자.',
+        tmi: '이어폰으로 빗소리 ASMR만 청취, 길고양이에게 몰래 츄르 줌, 부실 구석 빈백에서만 숙면.',
+        hasDreamImg: true,
+        defaultState: 1
+      },
+      {
+        id: 'EE',
+        name: '한서아',
+        role: '학생회장 (3학년)',
+        faction: 'council',
+        ability: '없음 (일반인)',
+        tier: '일반인 (불면증 타깃)',
+        badgeColor: 'rose',
+        desc: '철두철미한 완벽주의 학생회장. 파자마를 불량 동아리로 규정해 폐부를 밀어붙이지만 남모를 극심한 불면증을 앓고 있음.',
+        tmi: '서랍 깊숙이 수면안대 보관, 각도 맞추기 강박, 사실 파자마 부실 빈백에 딱 한 번 누워보고 싶어 함.',
+        hasDreamImg: false,
+        defaultState: 1
+      },
+      {
+        id: 'FF',
+        name: '도현우',
+        role: '학생회 부회장 (3학년)',
+        faction: 'council',
+        ability: '없음 (일반인)',
+        tier: '일반인 (예리한 중재자)',
+        badgeColor: 'amber',
+        desc: '온화하고 유능한 훈남 부회장. 한서아의 소꿉친구로 그녀의 불면증을 걱정하며 파자마의 비밀을 어렴풋이 눈치채고 있음.',
+        tmi: '교내 인기투표 단골 상위권, 아메리카노만 마심, 손재주가 좋아 부서진 물건을 잘 고침.',
+        hasDreamImg: false,
+        defaultState: 1
+      },
+      {
+        id: 'GG',
+        name: '정다은',
+        role: '학생회 회계 · 감사 (2학년)',
+        faction: 'council',
+        ability: '없음 (일반인)',
+        tier: '일반인 (열혈 감사)',
+        badgeColor: 'indigo',
+        desc: '계산기와 장부를 무기처럼 휘두르는 똑 부러진 2학년. 아로마 영수증으로 파자마(강채린)를 괴롭히는 천적.',
+        tmi: '영수증 정리가 스트레스 해소법, 이소미의 한정판 푸딩 뇌물 앞에서는 무장해제.',
+        hasDreamImg: false,
+        defaultState: 1
+      },
+      {
+        id: 'HH',
+        name: '차유진',
+        role: '보건교사 · 파자마 지도교사',
+        faction: 'faculty',
+        ability: '꿈의 메스 · 치유/절단의 은실',
+        tier: '상급 (초대 파자마 부장 은퇴)',
+        badgeColor: 'teal',
+        desc: '늘 아이스 아메리카노를 마시는 털털하고 능글맞은 보건교사. 위기 시 후배들을 구하기 위해 난입하는 든든한 전직 에이스.',
+        tmi: '아이스 아메리카노 하루 4잔 필수, 보건실 맨 끝 침대를 파자마 전용으로 비워둠.',
+        hasDreamImg: true,
+        defaultState: 1
+      },
+      {
+        id: 'II',
+        name: '문태성',
+        role: '소미고등학교 교장 선생님',
+        faction: 'faculty',
+        ability: '천원의 은하 격자망 · 성석 결계',
+        tier: '특급 (원로 수호자)',
+        badgeColor: 'amber',
+        desc: '따뜻한 미소의 노신사지만 학교가 몽계 특이점임을 알고 있는 비밀의 수호자. 폐부 건의를 번번이 기묘하게 반려해 줌.',
+        tmi: '교장실 차는 딥나이트 안정용 특수차, 바둑 애호가, 과거 특이점 폭발로 소중한 이를 잃음.',
+        hasDreamImg: true,
+        defaultState: 1
+      },
+      {
+        id: 'JJ',
+        name: '백하연',
+        role: '2학년 전학생 (경계의 생령)',
+        faction: 'abyss',
+        ability: '무매개 딥나이트 출입 · 공간 거울 파편',
+        tier: '최상급 (수수께끼의 관찰자)',
+        badgeColor: 'violet',
+        desc: '10년 전 폭발 사고로 중환자실에 코마 상태로 누워있는 본체에서 투영된 생령. 꿈과 현실을 자유롭게 찢고 넘나듦.',
+        tmi: '거울에 비친 상이 일렁임, 여름에도 손이 얼음장처럼 차가움, 녹턴의 악몽을 꿰뚫고 있음.',
+        hasDreamImg: true,
+        defaultState: 1
+      },
+      {
+        id: 'KK',
+        name: '녹턴',
+        role: '악몽의 지휘자 (메인 빌런)',
+        faction: 'abyss',
+        ability: '꿈괴수 조련 · 시간과 악몽 지휘',
+        tier: '초월급 (악몽의 마에스트로)',
+        badgeColor: 'red',
+        desc: '현실에는 육체가 없으며 오직 딥나이트에서만 존재하는 우아하고 잔혹한 신사. 멈춘 회중시계와 지휘봉으로 악몽을 지휘함.',
+        tmi: '회중시계는 누군가 영원히 잠든 시각에 고정, 쇼팽의 야상곡을 흥얼거림, 예절과 약속은 철저히 엄수.',
+        hasDreamImg: true,
+        defaultState: 11 // KK has no daytime images
+      }
+    ];
+
+    // State Labels Map
+    const STATE_LABELS = {
+      1: '낮 기본', 2: '낮 미소', 3: '낮 슬픔', 4: '낮 화남', 5: '낮 당황',
+      6: '낮 피곤', 7: '낮 진지', 8: '낮 놀람', 9: '낮 싸늘', 10: '낮 멍때림',
+      11: '꿈 기본', 12: '꿈 자신감', 13: '꿈 공포', 14: '꿈 분노', 15: '꿈 당황',
+      16: '꿈 침식', 17: '꿈 냉철', 18: '꿈 경악', 19: '꿈 자각각성', 20: '꿈 신비',
+      21: '꿈 전투(공격)', 22: '꿈 전투(방어)', 23: '꿈 패배'
+    };
+
+    // Render Characters in Grid
+    function renderCharacters(filter = 'all') {
+      const container = document.getElementById('characterGrid');
+      container.innerHTML = '';
+
+      const filtered = filter === 'all' 
+        ? CHARACTERS 
+        : CHARACTERS.filter(c => c.faction === filter);
+
+      filtered.forEach(char => {
+        const card = document.createElement('div');
+        card.className = "rounded-3xl p-6 sm:p-7 bg-white/70 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-900/40 glass-card shadow-lg flex flex-col md:flex-row gap-6 transition-all hover:border-purple-400/50";
+        card.id = `char-card-${char.id}`;
+
+        const isKK = char.id === 'KK';
+        const isCouncil = char.faction === 'council';
+
+        // Prepare State Buttons or Select Options
+        let availableStates = [];
+        if (isCouncil) {
+          availableStates = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        } else if (isKK) {
+          availableStates = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
+        } else {
+          availableStates = Array.from({length: 23}, (_, i) => i + 1);
+        }
+
+        const initialImgUrl = `https://raw.githubusercontent.com/kevinyeom/${char.id}/refs/heads/main/${char.defaultState}.png`;
+
+        card.innerHTML = `
+          <!-- Image Viewer Column -->
+          <div class="w-full md:w-56 flex flex-col items-center flex-shrink-0">
+            <div class="w-48 h-64 sm:w-52 sm:h-72 rounded-2xl bg-slate-900/40 border border-purple-500/30 overflow-hidden relative shadow-md group">
+              <img id="img-${char.id}" src="${initialImgUrl}" alt="${char.name}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onerror="handleImageError(this, '${char.id}', ${char.defaultState}, '${char.name}')" />
+              <div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/70 text-purple-300 text-[10px] font-mono border border-purple-800">
+                ${char.id}/<span id="label-num-${char.id}">${char.defaultState}</span>.png
+              </div>
+              <div id="state-desc-${char.id}" class="absolute bottom-2 inset-x-2 px-2 py-1 rounded bg-black/75 text-center text-xs font-semibold text-white truncate backdrop-blur-sm">
+                ${STATE_LABELS[char.defaultState]}
+              </div>
+            </div>
+
+            <!-- State Selector Dropdown -->
+            <div class="w-full mt-3">
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-purple-300 mb-1">상황/표정 번호 선택:</label>
+              <select onchange="changeCharacterState('${char.id}', this.value)" class="w-full text-xs font-medium px-3 py-2 rounded-xl bg-slate-100 dark:bg-purple-900/50 border border-slate-300 dark:border-purple-700/60 focus:outline-none focus:ring-1 focus:ring-purple-400 text-slate-800 dark:text-white">
+                ${availableStates.map(num => `
+                  <option value="${num}" ${num === char.defaultState ? 'selected' : ''}>
+                    ${num}번: ${STATE_LABELS[num]}
+                  </option>
+                `).join('')}
+              </select>
+            </div>
+
+            ${isCouncil ? `
+              <span class="mt-2 text-[10px] text-amber-600 dark:text-amber-400 font-medium">
+                <i class="fa-solid fa-triangle-exclamation"></i> 학생회: 현실 전용 (1~10번)
+              </span>
+            ` : ''}
+            ${isKK ? `
+              <span class="mt-2 text-[10px] text-purple-400 font-medium">
+                <i class="fa-solid fa-moon"></i> 녹턴: 딥나이트 전용 (11~23번)
+              </span>
+            ` : ''}
+          </div>
+
+          <!-- Profile Details Column -->
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center space-x-2">
+                  <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">${char.name}</h3>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-700/50">
+                    코드: ${char.id}
+                  </span>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-purple-900/30 text-slate-700 dark:text-purple-200">
+                  ${char.role}
+                </span>
+              </div>
+
+              <!-- Ability & Tier -->
+              <div class="mb-4 space-y-1">
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  자각 능력: <span class="font-bold text-purple-600 dark:text-purple-300">${char.ability}</span>
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  경지 등급: <span class="font-semibold text-amber-600 dark:text-amber-400">${char.tier}</span>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
+                ${char.desc}
+              </p>
+
+              <!-- TMI Box -->
+              <div class="p-3 rounded-2xl bg-purple-50/70 dark:bg-purple-950/60 border border-purple-200/60 dark:border-purple-900/50 text-xs">
+                <span class="font-bold text-purple-600 dark:text-purple-400 flex items-center space-x-1 mb-1">
+                  <i class="fa-solid fa-cookie-bite"></i>
+                  <span>TMI & 비하인드</span>
+                </span>
+                <p class="text-slate-600 dark:text-slate-300 leading-normal">${char.tmi}</p>
+              </div>
+            </div>
+
+            <!-- Quick Copy Image Syntax Button -->
+            <div class="mt-4 pt-3 border-t border-slate-200 dark:border-purple-900/40 flex justify-between items-center text-xs">
+              <span class="text-[11px] text-slate-400 font-mono">kevinyeom/${char.id}</span>
+              <button onclick="copyImageMarkdown('${char.id}')" class="px-3 py-1.5 rounded-lg border border-purple-400/30 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-purple-600 dark:text-purple-300 font-semibold transition-all flex items-center space-x-1.5">
+                <i class="fa-solid fa-link text-[10px]"></i>
+                <span>마크다운 문법 복사</span>
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Handle Image Error fallback gracefully
+    function handleImageError(imgEl, code, num, name) {
+      imgEl.onerror = null;
+      // High-aesthetic custom placeholder
+      imgEl.src = `https://placehold.co/400x520/1e1035/e2e8f0?text=${code}+${num}+(${encodeURIComponent(name)})`;
+    }
+
+    // Change character state dynamically
+    window.changeCharacterState = function(code, stateNum) {
+      const img = document.getElementById(`img-${code}`);
+      const labelNum = document.getElementById(`label-num-${code}`);
+      const stateDesc = document.getElementById(`state-desc-${code}`);
+      if (img) {
+        img.src = `https://raw.githubusercontent.com/kevinyeom/${code}/refs/heads/main/${stateNum}.png`;
+        if (labelNum) labelNum.innerText = stateNum;
+        if (stateDesc) stateDesc.innerText = STATE_LABELS[stateNum] || `${stateNum}번 상태`;
+      }
+    };
+
+    // Copy single character image markdown syntax
+    window.copyImageMarkdown = function(code) {
+      const char = CHARACTERS.find(c => c.id === code);
+      const labelNum = document.getElementById(`label-num-${code}`);
+      const num = labelNum ? labelNum.innerText : (char ? char.defaultState : '1');
+      const text = `![](https://raw.githubusercontent.com/kevinyeom/${code}/refs/heads/main/${num}.png)💬${char ? char.name : code} | "대사", *행동*`;
+      copyText(text, `${char ? char.name : code}의 ${num}번 이미지 문법이 복사되었습니다.`);
+    };
+
+    // Filter Tabs
+    document.querySelectorAll('.faction-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.faction-tab').forEach(b => {
+          b.classList.remove('active', 'bg-purple-600', 'text-white', 'shadow-md');
+          b.classList.add('bg-white/70', 'dark:bg-purple-950/40', 'text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('active', 'bg-purple-600', 'text-white', 'shadow-md');
+        btn.classList.remove('bg-white/70', 'dark:bg-purple-950/40', 'text-slate-600', 'dark:text-slate-300');
+        renderCharacters(btn.dataset.faction);
+      });
+    });
+
+    // --- 3. DAY / NIGHT THEME TOGGLE LOGIC ---
+    let isDeepNight = false;
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function setTheme(deepNight) {
+      isDeepNight = deepNight;
+      if (isDeepNight) {
+        document.documentElement.classList.add('dark');
+        themeIcon.innerHTML = '<i class="fa-solid fa-moon text-purple-400"></i>';
+        themeLabel.innerText = '딥나이트 (밤)';
+        showToast('🌙 딥나이트 모드로 전환되었습니다. (꿈의 파장이 짙어집니다)');
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeIcon.innerHTML = '<i class="fa-solid fa-sun text-amber-500"></i>';
+        themeLabel.innerText = '현실 (낮)';
+        showToast('☀️ 현실 낮 모드로 전환되었습니다. (소미고의 평온한 오후)');
+      }
+    }
+
+    themeBtn.addEventListener('click', () => {
+      setTheme(!isDeepNight);
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    });
+
+    // --- 4. TOAST NOTIFICATION ---
+    function showToast(msg, isSuccess = true) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.innerText = msg;
+      toastIcon.className = isSuccess ? 'fa-solid fa-circle-check text-purple-400' : 'fa-solid fa-triangle-exclamation text-amber-400';
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // --- 5. CLIPBOARD COPY UTILITY ---
+    function copyText(text, successMsg = '클립보드에 복사되었습니다!') {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('복사에 실패했습니다.', false);
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    document.getElementById('copyPromptBtn').addEventListener('click', () => {
+      const promptContent = document.getElementById('systemPromptText').value;
+      copyText(promptContent, '✨ 시스템 프롬프트가 전체 복사되었습니다!');
+    });
+
+    // --- 6. INTERACTIVE AI STUDIO ROLEPLAY DEMO (Gemini API) ---
+    const apiKeyBox = document.getElementById('apiKeyBox');
+    const apiKeyToggleBtn = document.getElementById('apiKeyToggleBtn');
+    const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+    const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+
+    // Load saved API key from localStorage
+    const savedKey = localStorage.getItem('somi_gemini_api_key') || '';
+    if (savedKey) {
+      geminiApiKeyInput.value = savedKey;
+    }
+
+    apiKeyToggleBtn.addEventListener('click', () => {
+      apiKeyBox.classList.toggle('hidden');
+    });
+
+    saveApiKeyBtn.addEventListener('click', () => {
+      const val = geminiApiKeyInput.value.trim();
+      localStorage.setItem('somi_gemini_api_key', val);
+      showToast(val ? 'Gemini API 키가 저장되었습니다.' : 'API 키가 삭제되었습니다.');
+      apiKeyBox.classList.add('hidden');
+    });
+
+    const chatMessages = document.getElementById('chatMessages');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // Quick suggestion buttons
+    document.querySelectorAll('.quick-reply').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chatInput.value = btn.innerText.replace(/"/g, '').trim();
+        chatForm.dispatchEvent(new Event('submit'));
+      });
+    });
+
+    // Append Message to Chat
+    function appendMessage(sender, text, isUser = false, stateNum = 1) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `flex items-start space-x-3 ${isUser ? 'flex-row-reverse space-x-reverse' : ''}`;
+
+      if (isUser) {
+        msgDiv.innerHTML = `
+          <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-sm flex-shrink-0">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="space-y-1 max-w-[80%] text-right">
+            <span class="font-bold text-xs text-slate-500 dark:text-slate-400">당신 (전학생/방문객)</span>
+            <div class="p-3.5 rounded-2xl rounded-tr-sm bg-purple-600 text-white leading-relaxed text-left shadow-sm">
+              ${escapeHtml(text)}
+            </div>
+          </div>
+        `;
+      } else {
+        msgDiv.innerHTML = `
+          <img src="https://raw.githubusercontent.com/kevinyeom/AA/refs/heads/main/${stateNum}.png" alt="서윤슬" class="w-10 h-10 rounded-xl object-cover border border-purple-400 shadow-sm flex-shrink-0" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1e1035/e2e8f0?text=AA%2F${stateNum}';" />
+          <div class="space-y-1 max-w-[80%]">
+            <div class="flex items-center space-x-2">
+              <span class="font-bold text-xs text-purple-600 dark:text-purple-300">서윤슬 (부장)</span>
+              <span class="text-[10px] text-slate-400">${STATE_LABELS[stateNum] || '동아리방'}</span>
+            </div>
+            <div class="p-3.5 rounded-2xl rounded-tl-sm bg-white dark:bg-purple-900/40 border border-slate-200 dark:border-purple-800/40 text-slate-800 dark:text-slate-200 leading-relaxed shadow-sm">
+              ${escapeHtml(text)}
+            </div>
+          </div>
+        `;
+      }
+
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function escapeHtml(string) {
+      const div = document.createElement('div');
+      div.innerText = string;
+      return div.innerHTML;
+    }
+
+    // Roleplay Chat Submit handler
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const userText = chatInput.value.trim();
+      if (!userText) return;
+
+      appendMessage('user', userText, true);
+      chatInput.value = '';
+      chatInput.disabled = true;
+      sendBtn.disabled = true;
+
+      // Loading bubble
+      const loadingBubble = document.createElement('div');
+      loadingBubble.id = 'loadingBubble';
+      loadingBubble.className = "flex items-center space-x-2 text-xs text-purple-500 py-2";
+      loadingBubble.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>윤슬이가 하품하며 생각을 정리하는 중...</span>`;
+      chatMessages.appendChild(loadingBubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      const apiKey = localStorage.getItem('somi_gemini_api_key') || '';
+
+      if (apiKey) {
+        // Real Gemini API Call
+        try {
+          const systemPrompt = `당신은 현대 학원 어반 판타지 '파자마: 꿈 수호 동아리'의 소미고등학교 3학년 부장 '서윤슬'입니다.
+성격: 낮에는 빈백에서 자며 딸기우유를 마시는 나른하고 맹한 잠꾸러기(INTP)지만, 밤의 꿈속(딥나이트)과 악몽 괴수(꿈괴수)에 대해선 누구보다 예리하고 든든한 절대 실력자.
+말투: 나른하고 느긋하며 말이 길지 않음 ("하아암...", "...글쎄", "쿠션 가져다 앉아").
+상대방({user})을 처음 보는 손님이나 신입 후보로 대하며, 친근하면서도 비밀결사 파자마의 분위기를 자연스럽게 풍기세요. 1~3문장 정도로 간결하게 답해주세요.`;
+
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: userText }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] }
+            })
+          });
+
+          const result = await response.json();
+          const reply = result.candidates?.[0]?.content?.parts?.[0]?.text || "으음…… 졸려서 무슨 말인지 깜빡했다. 다시 말해줄래……?";
+          
+          removeLoading();
+          appendMessage('서윤슬', reply, false, 2);
+        } catch (err) {
+          removeLoading();
+          appendMessage('서윤슬', "……하아암, API 연결이 살짝 흔들렸나 봐. 빈백에 누워서 차분히 다시 말해줘……", false, 6);
+        }
+      } else {
+        // Fallback intelligent simulation responses
+        setTimeout(() => {
+          removeLoading();
+          let simulatedReply = "";
+          let stateNum = 1;
+
+          if (userText.includes("가입") || userText.includes("동아리")) {
+            simulatedReply = "가입……? 우리 동아리는 공식적으론 그냥 자는 곳인데. 감당할 수 있겠어? 밤에도 안 자고 뛰어다녀야 할 텐데…… 그래도 딸기우유 좋아하면 환영이야.";
+            stateNum = 2; // 낮 미소
+          } else if (userText.includes("괴물") || userText.includes("악몽") || userText.includes("꿈")) {
+            simulatedReply = "……괴물을 봤다고? 눈이 몇 개였어? 혹시 잿빛 안개 같았나? 채린이한테 아로마 병 챙기라고 해야겠네. 너, 벌써 딥나이트에 살짝 발을 들인 모양이야.";
+            stateNum = 7; // 낮 진지
+          } else if (userText.includes("낮잠") || userText.includes("왜 자")) {
+            simulatedReply = "하아암…… 낮에 자둬야 밤에 출근하지. 꿈속에서 뛰어다니는 게 얼마나 피곤한지 알아? 너도 여기 하늘색 빈백 하나 차지해. 엄청 푹신해.";
+            stateNum = 6; // 낮 피곤
+          } else {
+            simulatedReply = "으음…… 그래? 세상엔 눈에 보이는 게 다가 아니니까. 마침 목마른데, 저기 냉장고에서 딸기우유 하나만 꺼내줄래? 이야기 들려줄게.";
+            stateNum = 1; // 낮 기본
+          }
+
+          appendMessage('서윤슬', simulatedReply, false, stateNum);
+        }, 800);
+      }
+
+      chatInput.disabled = false;
+      sendBtn.disabled = false;
+      chatInput.focus();
+    });
+
+    function removeLoading() {
+      const loading = document.getElementById('loadingBubble');
+      if (loading) loading.remove();
+    }
+
+    // --- 7. AMBIENT BACKGROUND CANVAS EFFECT ---
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.alpha = Math.random() * 0.6 + 0.2;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        if (isDeepNight) {
+          // Night cosmic star glow
+          ctx.fillStyle = `rgba(196, 181, 253, ${this.alpha})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = '#8b5cf6';
+        } else {
+          // Day warm dust particle glow
+          ctx.fillStyle = `rgba(245, 158, 11, ${this.alpha * 0.5})`;
+          ctx.shadowBlur = 4;
+          ctx.shadowColor = '#f59e0b';
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Initial Render
+    window.onload = function() {
+      renderCharacters('all');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "파자마: 꿈 수호 동아리",
+  "description": "낮에는 낮잠 동아리, 밤에는 무의식을 지키는 자들. 소미고등학교 비밀 결사 '파자마'의 세계관, 11인의 등장인물, 4등급 몽괴수 도감 공식 웹사이트.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
